@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Nexora AI | Multi-language AI Text Helper</title>
+<meta name="description" content="Nexora AI — premium multi-language AI utility platform."/>
+<meta name="theme-color" content="#050816"/>
+<meta property="og:title" content="Nexora AI"/>
+<meta property="og:type" content="website"/>
+<meta name="robots" content="index,follow"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#050816;--text:#f1f5f9;--muted:#7e93b0;--line:rgba(255,255,255,.08);--accent:#7c3aed;--accent2:#06b6d4;--success:#10b981;--danger:#f43f5e;--warning:#f59e0b;--shadow:0 28px 72px rgba(0,0,0,.52);--speed:200ms;--max:1200px;--fd:"Syne",sans-serif;--fb:"DM Sans",sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse 75% 50% at 8% -8%,rgba(124,58,237,.22),transparent 55%),radial-gradient(ellipse 55% 40% at 92% 8%,rgba(6,182,212,.15),transparent 50%),linear-gradient(180deg,#050816,#07091a 60%,#050816);color:var(--text);font-family:var(--fb);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh}
+::selection{background:rgba(124,58,237,.35);color:#fff}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+:focus-visible{outline:2px solid rgba(124,58,237,.85);outline-offset:3px;border-radius:6px}
+.container{width:min(var(--max),calc(100% - 36px));margin:0 auto;position:relative;z-index:1}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:12px 20px;cursor:pointer;font-family:var(--fb);font-weight:500;font-size:14px;transition:transform var(--speed),box-shadow var(--speed),background var(--speed);user-select:none;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(0)}.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn-primary{color:#fff;background:linear-gradient(135deg,#7c3aed,#0ea5e9);box-shadow:0 10px 32px rgba(124,58,237,.30)}
+.btn-primary:hover:not(:disabled){box-shadow:0 16px 44px rgba(124,58,237,.42)}
+.btn-secondary{color:#e2e8f0;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.btn-secondary:hover{background:rgba(255,255,255,.10)}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--text)}.btn-ghost:hover{background:rgba(255,255,255,.05)}
+.btn-sm{padding:8px 14px;font-size:13px;border-radius:11px}
+.tag{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;border:1px solid rgba(124,58,237,.28);background:rgba(124,58,237,.09);color:#a78bfa;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-family:var(--fd);font-weight:600}
+.chip{padding:7px 13px;border-radius:999px;font-size:12px;color:#94a3b8;border:1px solid var(--line);background:rgba(255,255,255,.03);font-weight:500}
+.section{padding:90px 0}
+.section-head{max-width:660px;margin-bottom:48px}
+.section-head h2{margin:14px 0 0;font-family:var(--fd);font-size:clamp(27px,3.6vw,44px);line-height:1.07;letter-spacing:-.04em;font-weight:700}
+.section-head p{margin:16px 0 0;color:var(--muted);font-size:15px;line-height:1.8}
+.header{position:sticky;top:0;z-index:100;border-bottom:1px solid var(--line);background:rgba(5,8,22,.82);backdrop-filter:blur(22px)}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;min-height:70px;gap:18px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--fd);font-weight:800;font-size:17px;letter-spacing:-.03em;white-space:nowrap}
+.brand-badge{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#7c3aed,#06b6d4);box-shadow:0 6px 24px rgba(124,58,237,.38);color:#fff;font-weight:900;font-size:15px;flex-shrink:0}
+.nav{display:flex;align-items:center;gap:2px}
+.nav a{color:#8899b4;font-size:14px;font-weight:500;padding:7px 13px;border-radius:9px;transition:color var(--speed),background var(--speed)}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.header-actions{display:flex;align-items:center;gap:9px}
+.select{border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#cbd5e1;padding:8px 11px;cursor:pointer;outline:none;font-size:13px;font-weight:500}
+.select option{background:#0f172a;color:#e2e8f0}
+.menu-btn{display:none;width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;align-items:center;justify-content:center;cursor:pointer;font-size:17px}
+.mobile-nav{display:none;padding:12px 0 16px;border-top:1px solid var(--line)}
+.mobile-nav a{display:block;padding:10px 2px;color:#cbd5e1;border-bottom:1px solid rgba(255,255,255,.05);font-weight:500;font-size:14px}
+.mobile-nav-extra{display:grid;gap:9px;margin-top:14px}
+.hero{padding:76px 0 44px}
+.hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:36px;align-items:start}
+.hero h1{font-family:var(--fd);font-size:clamp(36px,5.2vw,64px);line-height:.98;letter-spacing:-.055em;font-weight:800;background:linear-gradient(135deg,#f1f5f9 0%,#a78bfa 55%,#67e8f9 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p.lead{margin:20px 0 0;color:#8899b4;font-size:16px;max-width:540px;line-height:1.78}
+.hero-cta{display:flex;flex-wrap:wrap;gap:11px;margin-top:26px}
+.hero-hint{margin-top:14px;color:var(--muted);font-size:13px;display:flex;align-items:center;gap:6px}
+.hero-hint::before{content:"●";color:var(--success);font-size:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.stats{margin-top:32px;display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.stat{border-radius:20px;background:rgba(255,255,255,.04);border:1px solid var(--line);padding:18px 16px;transition:border-color var(--speed),transform var(--speed)}
+.stat:hover{border-color:rgba(124,58,237,.28);transform:translateY(-2px)}
+.stat strong{display:block;font-family:var(--fd);font-size:28px;font-weight:800;letter-spacing:-.04em;background:linear-gradient(135deg,#f1f5f9,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:3px}
+.stat span{color:var(--muted);font-size:12px;font-weight:500}
+.tool-card{border-radius:30px;overflow:hidden;position:relative;border:1px solid rgba(124,58,237,.20);background:rgba(6,10,26,.94);box-shadow:var(--shadow)}
+.tool-card::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 35% at 85% 5%,rgba(6,182,212,.13),transparent 55%),radial-gradient(ellipse 35% 45% at 15% 90%,rgba(124,58,237,.09),transparent 55%);pointer-events:none;z-index:0}
+.tool-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:22px 22px 0;position:relative;z-index:1}
+.tool-title{font-family:var(--fd);font-size:16px;font-weight:700;color:#e2e8f0;letter-spacing:-.02em}
+.tool-subtitle{margin:5px 0 0;color:var(--muted);font-size:13px;max-width:320px;line-height:1.55}
+.badge{font-size:12px;font-weight:600;color:#94a3b8;background:rgba(255,255,255,.06);border:1px solid var(--line);padding:7px 11px;border-radius:11px;white-space:nowrap;flex-shrink:0;transition:all var(--speed)}
+.badge.warn{color:var(--warning);border-color:rgba(245,158,11,.28);background:rgba(245,158,11,.07)}
+.badge.full{color:var(--danger);border-color:rgba(244,63,94,.28);background:rgba(244,63,94,.07)}
+.tool-body{padding:18px 22px 24px;position:relative;z-index:1}
+.mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:16px}
+.mode-btn{text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#cbd5e1;border-radius:17px;padding:13px;cursor:pointer;transition:transform var(--speed),background var(--speed),border-color var(--speed),box-shadow var(--speed)}
+.mode-btn:hover{transform:translateY(-1px);border-color:rgba(124,58,237,.28);background:rgba(124,58,237,.06)}
+.mode-btn.active{border-color:rgba(124,58,237,.52);background:rgba(124,58,237,.12);box-shadow:0 6px 24px rgba(124,58,237,.14)}
+.mode-btn-icon{font-size:17px;margin-bottom:7px;display:block}
+.mode-btn strong{display:block;font-size:13px;font-weight:600;margin-bottom:3px;font-family:var(--fd)}
+.mode-btn span{font-size:11px;color:var(--muted);line-height:1.4}
+.label{display:block;margin:13px 0 7px;color:#cbd5e1;font-size:13px;font-weight:600}
+.textarea{width:100%;min-height:140px;resize:vertical;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#e2e8f0;padding:13px 15px;outline:none;font-family:var(--fb);font-size:14px;line-height:1.7;transition:border-color var(--speed),box-shadow var(--speed)}
+.textarea:focus{border-color:rgba(124,58,237,.58);box-shadow:0 0 0 4px rgba(124,58,237,.09)}
+.textarea::placeholder{color:#3d4f6b}
+.char-info{display:flex;justify-content:flex-end;margin-top:5px;font-size:12px;color:var(--muted)}
+.char-info.near{color:var(--warning)}.char-info.over{color:var(--danger)}
+.tool-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
+.result{margin-top:14px;border-radius:18px;border:1px solid var(--line);background:rgba(2,5,18,.65);overflow:hidden}
+.result-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 15px;border-bottom:1px solid var(--line)}
+.result-head h3{font-size:12px;font-weight:600;color:#7e93b0;font-family:var(--fd);letter-spacing:.06em;text-transform:uppercase}
+.result-box{min-height:90px;white-space:pre-wrap;color:#dbe4f0;font-size:14px;line-height:1.75;padding:13px 15px}
+.result-box.loading{display:flex;align-items:center;gap:10px;color:var(--muted)}
+.spinner{width:15px;height:15px;border:2px solid rgba(124,58,237,.22);border-top-color:#7c3aed;border-radius:50%;animation:spin .65s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.history{margin-top:14px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.025);overflow:hidden}
+.history-head{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:11px 15px;border-bottom:1px solid var(--line)}
+.history-head h3{font-size:12px;font-weight:600;color:#7e93b0;font-family:var(--fd);text-transform:uppercase;letter-spacing:.06em}
+.h-count{font-size:11px;color:var(--muted);background:rgba(255,255,255,.05);padding:2px 8px;border-radius:999px;border:1px solid var(--line)}
+.history-body{padding:11px}
+.history-list{display:grid;gap:7px}
+.history-item{padding:11px 13px;border-radius:14px;background:rgba(4,7,20,.65);border:1px solid rgba(255,255,255,.06);transition:border-color var(--speed)}
+.history-item:hover{border-color:rgba(124,58,237,.22)}
+.history-item-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.h-mode{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:#a78bfa;background:rgba(124,58,237,.10);border:1px solid rgba(124,58,237,.20);padding:2px 7px;border-radius:5px;font-family:var(--fd)}
+.h-time{font-size:11px;color:var(--muted)}
+.history-item p{margin:0;color:#7e93b0;font-size:12px;line-height:1.6}
+.history-empty{text-align:center;padding:18px;color:var(--muted);font-size:13px}
+.grid-2{display:grid;grid-template-columns:1fr 1.1fr;gap:18px}
+.about-card,.feature-card,.testimonial-card,.contact-card{border-radius:26px;border:1px solid var(--line);background:rgba(255,255,255,.04);box-shadow:0 14px 44px rgba(0,0,0,.26);backdrop-filter:blur(14px)}
+.about-card{padding:26px}
+.about-top{display:flex;align-items:center;gap:13px;margin-bottom:22px}
+.feature-icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(124,58,237,.20),rgba(6,182,212,.16));border:1px solid rgba(255,255,255,.07);font-size:19px;flex-shrink:0}
+.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.feature-card{padding:22px;transition:border-color var(--speed),transform var(--speed)}
+.feature-card:hover{border-color:rgba(124,58,237,.26);transform:translateY(-2px)}
+.feature-card h3{margin:13px 0 0;font-family:var(--fd);font-size:16px;font-weight:700;letter-spacing:-.02em}
+.feature-card p{margin:9px 0 0;color:var(--muted);font-size:13px;line-height:1.75}
+.check-list{display:grid;gap:9px}
+.check{display:flex;align-items:flex-start;gap:11px;padding:11px 14px;border-radius:14px;background:rgba(4,7,20,.48);border:1px solid rgba(255,255,255,.06)}
+.check-icon{flex:0 0 auto;width:19px;height:19px;border-radius:5px;background:rgba(16,185,129,.13);border:1px solid rgba(16,185,129,.28);display:grid;place-items:center;color:var(--success);font-size:10px;margin-top:1px}
+.check p{margin:0;color:#dbe4f0;font-size:14px}
+.tshell{display:grid;grid-template-columns:1.08fr .92fr;gap:18px;align-items:start}
+.testimonial-card{padding:30px}
+.q-mark{font-family:Georgia,serif;font-size:52px;line-height:.8;color:rgba(124,58,237,.32);margin-bottom:14px}
+.quote{font-size:18px;line-height:1.65;letter-spacing:-.02em;color:#e2e8f0;font-style:italic}
+.person{display:flex;align-items:center;gap:13px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.avatar{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-family:var(--fd);font-weight:800;font-size:17px;background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;flex-shrink:0}
+.person-info strong{display:block;font-size:15px;font-weight:600}
+.p-role{font-size:13px;color:var(--muted);margin-top:2px}
+.slider-dots{display:flex;gap:7px;margin-top:20px}
+.dot{width:7px;height:7px;border-radius:999px;border:0;background:rgba(255,255,255,.18);cursor:pointer;transition:width var(--speed),background var(--speed)}
+.dot.active{width:26px;background:var(--accent)}
+.mini-list{display:grid;gap:12px}
+.mini-item{border-radius:20px;padding:18px;border:1px solid var(--line);background:rgba(4,7,20,.48);transition:border-color var(--speed),transform var(--speed)}
+.mini-item:hover{border-color:rgba(124,58,237,.25);transform:translateY(-1px)}
+.mini-item p{margin:0;color:#94a3b8;font-size:14px;line-height:1.75;font-style:italic}
+.mini-meta{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.mini-meta strong{font-size:13px;font-weight:600;color:#e2e8f0}
+.mini-meta span{font-size:12px;color:var(--muted)}
+.contact-grid{display:grid;grid-template-columns:.88fr 1.12fr;gap:18px}
+.contact-card{padding:26px}
+.c-info-list{margin-top:24px;display:grid;gap:11px}
+.c-info-item{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:14px;background:rgba(4,7,20,.48);border:1px solid rgba(255,255,255,.06)}
+.c-info-icon{width:34px;height:34px;border-radius:9px;background:rgba(124,58,237,.12);border:1px solid rgba(124,58,237,.22);display:grid;place-items:center;font-size:15px;flex-shrink:0}
+.c-info-text{font-size:13px;color:#94a3b8}
+.c-info-text strong{display:block;color:#e2e8f0;font-size:14px;margin-bottom:2px}
+.c-info-text a{color:#a78bfa;transition:color var(--speed)}
+.c-info-text a:hover{color:#c4b5fd;text-decoration:underline}
+.form{display:grid;gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-size:13px;color:#cbd5e1;font-weight:600}
+.input{width:100%;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);padding:12px 15px;color:#e2e8f0;outline:none;font-family:var(--fb);font-size:14px;transition:border-color var(--speed),box-shadow var(--speed)}
+.input:focus{border-color:rgba(124,58,237,.58);box-shadow:0 0 0 4px rgba(124,58,237,.09)}
+.input::placeholder{color:#3a4f6a}
+.input.err{border-color:rgba(244,63,94,.50)}
+textarea.input{min-height:130px;resize:vertical;line-height:1.7}
+.form-actions{display:flex;flex-wrap:wrap;gap:11px;align-items:center}
+.f-status{display:none;font-size:14px;font-weight:500;padding:10px 15px;border-radius:11px;margin-top:2px}
+.f-status.ok{display:block;color:var(--success);background:rgba(16,185,129,.09);border:1px solid rgba(16,185,129,.22)}
+.f-status.err{display:block;color:var(--danger);background:rgba(244,63,94,.09);border:1px solid rgba(244,63,94,.22)}
+.form-note{font-size:12px;color:var(--muted);line-height:1.7}
+.form-note strong{color:#94a3b8}
+footer{border-top:1px solid var(--line);background:rgba(2,5,18,.58);padding:30px 0 42px;margin-top:16px}
+.footer-grid{display:flex;gap:22px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.footer-brand strong{font-family:var(--fd);font-size:16px;font-weight:800;letter-spacing:-.03em}
+.footer-brand p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.footer-links{display:flex;gap:2px;flex-wrap:wrap}
+.footer-links a{color:var(--muted);font-size:13px;font-weight:500;padding:6px 11px;border-radius:9px;transition:color var(--speed),background var(--speed)}
+.footer-links a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.footer-copy{color:var(--muted);font-size:13px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(2,5,18,.78);display:none;align-items:center;justify-content:center;padding:18px;z-index:200;backdrop-filter:blur(7px)}
+.modal-backdrop.open{display:flex}
+.modal{width:min(490px,100%);border-radius:26px;border:1px solid rgba(124,58,237,.22);background:rgba(7,11,28,.98);box-shadow:var(--shadow);padding:26px;animation:popIn .22s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes popIn{from{opacity:0;transform:scale(.93) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.modal h3{font-family:var(--fd);font-size:19px;font-weight:700;letter-spacing:-.03em;line-height:1.3}
+.close-x{width:34px;height:34px;border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:9px;color:#94a3b8;font-size:17px;cursor:pointer;display:grid;place-items:center;transition:background var(--speed),color var(--speed);flex-shrink:0}
+.close-x:hover{background:rgba(255,255,255,.09);color:#fff}
+.modal p{color:var(--muted);font-size:14px;line-height:1.78}
+.modal-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.fade-up{animation:fadeUp .62s cubic-bezier(.22,1,.36,1) both}
+.d1{animation-delay:.07s}.d2{animation-delay:.13s}.d3{animation-delay:.20s}.d4{animation-delay:.27s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1040px){.hero-grid,.grid-2,.tshell,.contact-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){.nav,.desktop-only{display:none}.menu-btn{display:inline-flex}.mobile-nav.open{display:block}.mode-grid,.feature-grid{grid-template-columns:1fr}.hero{padding-top:44px}}
+@media(max-width:640px){.container{width:min(var(--max),calc(100% - 24px))}.section{padding:68px 0}.hero h1{font-size:clamp(32px,10vw,46px)}.stats{grid-template-columns:1fr 1fr}.tool-top{flex-direction:column;gap:9px}.tool-actions{display:grid;grid-template-columns:1fr}.btn:not(.btn-sm){width:100%}.footer-grid{flex-direction:column;align-items:flex-start;gap:18px}}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="container">
+    <div class="nav-wrap">
+      <a href="#home" class="brand"><span class="brand-badge">N</span><span>Nexora AI</span></a>
+      <nav class="nav" id="desktopNav">
+        <a href="#home" data-nav="home">Home</a><a href="#about" data-nav="about">About</a><a href="#services" data-nav="services">Services</a><a href="#testimonials" data-nav="testimonials">Testimonials</a><a href="#contact" data-nav="contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <select id="langSelect" class="select desktop-only"><option value="en">EN</option><option value="uz">UZ</option><option value="ru">RU</option></select>
+        <button class="btn btn-secondary desktop-only" id="loginBtn" type="button"><span>🔐</span><span id="loginBtnTxt">Sign in</span></button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false">☰</button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobileNav">
+      <a href="#home" data-nav="home">Home</a><a href="#about" data-nav="about">About</a><a href="#services" data-nav="services">Services</a><a href="#testimonials" data-nav="testimonials">Testimonials</a><a href="#contact" data-nav="contact">Contact</a>
+      <div class="mobile-nav-extra">
+        <select id="langSelectMobile" class="select"><option value="en">EN</option><option value="uz">UZ</option><option value="ru">RU</option></select>
+        <button class="btn btn-secondary" id="loginBtnMob" type="button"><span>🔐</span><span id="loginBtnMobTxt">Sign in</span></button>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="home">
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="tag fade-up" id="heroEyebrow"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>MULTI-LANGUAGE AI UTILITY PLATFORM</span>
+        <h1 class="fade-up d1" id="heroTitle">Write, rewrite, and translate in seconds.</h1>
+        <p class="lead fade-up d2" id="heroSubtitle">A premium AI text helper for students, creators, and everyday users.</p>
+        <div class="hero-cta fade-up d2">
+          <a class="btn btn-primary" href="#tool"><span id="heroPCta">Try free</span> <span>→</span></a>
+          <button class="btn btn-secondary" id="heroLoginBtn" type="button"><span>🔐</span><span id="heroSCta">Sign in</span></button>
+        </div>
+        <p class="hero-hint fade-up d3" id="loginHint">Login is optional in version 1.</p>
+        <div class="chips fade-up d3"><span class="chip">Free starter access</span><span class="chip">English · Uzbek · Russian</span><span class="chip">Fast &amp; mobile-first</span><span class="chip">Premium UI</span></div>
+        <div class="stats fade-up d4">
+          <div class="stat"><strong>3</strong><span id="stat1">core modes</span></div>
+          <div class="stat"><strong>1</strong><span id="stat2">clean workflow</span></div>
+          <div class="stat"><strong>∞</strong><span id="stat3">use cases</span></div>
+          <div class="stat"><strong>24/7</strong><span id="stat4">always available</span></div>
+        </div>
+      </div>
+      <div class="tool-card fade-up d2" id="tool">
+        <div class="tool-top">
+          <div><h2 class="tool-title" id="toolTitle">AI Text Helper</h2><p class="tool-subtitle" id="toolSubtitle">Choose a mode, paste your text, get a result instantly.</p></div>
+          <div class="badge" id="freeBadge">Free: 0/5</div>
+        </div>
+        <div class="tool-body">
+          <div class="mode-grid" role="group">
+            <button class="mode-btn active" data-mode="rewrite" type="button" aria-pressed="true"><span class="mode-btn-icon">✏️</span><strong id="modeRW">Rewrite</strong><span id="modeRWHint">Improve clarity.</span></button>
+            <button class="mode-btn" data-mode="summarize" type="button" aria-pressed="false"><span class="mode-btn-icon">📝</span><strong id="modeSM">Summarize</strong><span id="modeSMHint">Make it shorter.</span></button>
+            <button class="mode-btn" data-mode="translate" type="button" aria-pressed="false"><span class="mode-btn-icon">🌐</span><strong id="modeTR">Translate</strong><span id="modeTRHint">Into English.</span></button>
+          </div>
+          <label class="label" for="toolInput" id="toolLbl">Paste your text and choose a mode.</label>
+          <textarea id="toolInput" class="textarea" maxlength="3000"></textarea>
+          <div class="char-info" id="charCnt">0 / 3000</div>
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="genBtn" type="button"><span id="genTxt">Generate</span> <span>✨</span></button>
+            <button class="btn btn-ghost" id="clrBtn" type="button">Clear</button>
+          </div>
+          <div class="result" aria-live="polite">
+            <div class="result-head"><h3 id="resTitleTxt">Output</h3><button class="btn btn-sm btn-secondary" id="copyBtn" type="button"><span>📋</span><span id="copyTxt">Copy</span></button></div>
+            <div class="result-box" id="resultBox">Your result will appear here.</div>
+          </div>
+          <div class="history">
+            <div class="history-head"><h3 id="histTitleTxt">History</h3><span class="h-count" id="histCount">0</span></div>
+            <div class="history-body"><div class="history-list" id="histList"><div class="history-empty">No results yet.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-head fade-up"><span class="tag">Why this works</span><h2>One strong tool is better than ten weak ones.</h2><p id="aboutDesc">The first release focuses on a single premium text helper — the fastest path to users, trust, and retention.</p></div>
+    <div class="grid-2">
+      <div class="about-card fade-up d1">
+        <div class="about-top"><div class="feature-icon">⚡</div><div><strong style="font-size:15px;font-family:var(--fd)">Product thinking</strong><div class="muted" style="font-size:13px;margin-top:3px">Clear flow, simple value, premium look.</div></div></div>
+        <div class="check-list">
+          <div class="check"><span class="check-icon">✓</span><p>No clutter, no confusion</p></div>
+          <div class="check"><span class="check-icon">✓</span><p>Optimized for mobile users</p></div>
+          <div class="check"><span class="check-icon">✓</span><p>Prepared for SEO and expansion</p></div>
+          <div class="check"><span class="check-icon">✓</span><p>Supports free and signed-in users</p></div>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card fade-up d1"><div class="feature-icon">⚡</div><h3>AI Text Helper</h3><p>Rewrite, summarize, and translate with a premium workflow.</p></article>
+        <article class="feature-card fade-up d2"><div class="feature-icon">✦</div><h3>Creator Suite</h3><p>Bio, caption, title, and post helpers for creators.</p></article>
+        <article class="feature-card fade-up d2"><div class="feature-icon">📖</div><h3>Study Mode</h3><p>A student-friendly experience for homework and notes.</p></article>
+        <article class="feature-card fade-up d3"><div class="feature-icon">🌍</div><h3>Multi-language UX</h3><p>English, Uzbek, and Russian with room for expansion.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head fade-up"><span class="tag">Services</span><h2>Premium structure, clean balance, no clutter.</h2><p id="servDesc">One strong utility core, language support, optional sign-in, SEO foundation.</p></div>
+    <div class="feature-grid">
+      <article class="feature-card fade-up d1"><div class="feature-icon">✨</div><h3>Fast workflow</h3><p>Minimal clicks, quick output, smooth experience.</p></article>
+      <article class="feature-card fade-up d1"><div class="feature-icon">🌐</div><h3>Language-ready</h3><p>English, Uzbek, and Russian UI from version one.</p></article>
+      <article class="feature-card fade-up d2"><div class="feature-icon">🔓</div><h3>Free first</h3><p>No friction. Sign-in comes later as a growth layer.</p></article>
+      <article class="feature-card fade-up d2"><div class="feature-icon">🚀</div><h3>Scale later</h3><p>Built to expand into history, premium plans, and future AI tools.</p></article>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+<section class="section" id="testimonials">
+  <div class="container">
+    <div class="section-head fade-up"><span class="tag">Testimonials</span><h2>Built to feel trustworthy from the first click.</h2><p>The UI is calm, premium, and easy to understand.</p></div>
+    <div class="tshell">
+      <div class="testimonial-card fade-up d1" aria-live="polite">
+        <div class="q-mark">"</div>
+        <p class="quote" id="testQuote">"The interface feels premium, and the tool is fast enough to use every day."</p>
+        <div class="person"><div class="avatar" id="testAvatar">A</div><div class="person-info"><strong id="testName">Amina</strong><div class="p-role" id="testRole">Student</div></div></div>
+        <div class="slider-dots" id="dots"></div>
+      </div>
+      <div class="mini-list">
+        <article class="mini-item fade-up d1"><p>"Starts free and still feels serious. Does not look like a toy website."</p><div class="mini-meta"><strong>Bekzod</strong><span>Content creator</span></div></article>
+        <article class="mini-item fade-up d2"><p>"Simple, clear, and mobile-friendly. Exactly what a modern utility site should be."</p><div class="mini-meta"><strong>Mariam</strong><span>Freelancer</span></div></article>
+        <article class="mini-item fade-up d3"><p>"Good structure, good flow, easy to understand. Ready for growth."</p><div class="mini-meta"><strong>Daniyar</strong><span>Developer</span></div></article>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-head fade-up"><span class="tag">Contact</span><h2>Let's build the next version together.</h2><p id="contDesc">Send feedback, request a feature, or suggest a new language.</p></div>
+    <div class="contact-grid">
+      <div class="contact-card fade-up d1">
+        <div style="display:flex;align-items:center;gap:13px"><div class="feature-icon">◎</div><div><strong style="font-family:var(--fd);font-size:16px;font-weight:700">Nexora AI</strong><div class="muted" style="font-size:13px;margin-top:3px">Premium AI utility platform.</div></div></div>
+        <div class="c-info-list">
+          <div class="c-info-item"><div class="c-info-icon">✉️</div><div class="c-info-text"><strong>Email</strong><a href="mailto:ahadjondavronov2@gmail.com">ahadjondavronov2@gmail.com</a></div></div>
+          <div class="c-info-item"><div class="c-info-icon">🌍</div><div class="c-info-text"><strong>Languages</strong>English, O'zbek, Русский</div></div>
+          <div class="c-info-item"><div class="c-info-icon">⚡</div><div class="c-info-text"><strong>Response time</strong>Within 24 hours</div></div>
+        </div>
+      </div>
+      <div class="contact-card fade-up d2">
+        <form class="form" id="contactForm" novalidate>
+          <div class="field"><label for="cName">Your name</label><input class="input" id="cName" type="text" placeholder="Your name" autocomplete="name"/></div>
+          <div class="field"><label for="cEmail">Email address</label><input class="input" id="cEmail" type="email" placeholder="name@example.com" autocomplete="email"/></div>
+          <div class="field"><label for="cMsg">Message</label><textarea class="input" id="cMsg" placeholder="Tell us what you want to add or improve..."></textarea></div>
+          <div class="form-actions"><button class="btn btn-primary" type="submit"><span id="submitTxt">Send message</span> <span>✈</span></button></div>
+          <div class="f-status" id="fStatus" role="alert"></div>
+          <p class="form-note">Sent to <strong>ahadjondavronov2@gmail.com</strong>. Reply within 24 hours.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><strong>Nexora AI</strong><p id="footerNote">Premium AI utility platform for daily work.</p></div>
+      <nav class="footer-links"><a href="#home" data-nav="home">Home</a><a href="#about" data-nav="about">About</a><a href="#services" data-nav="services">Services</a><a href="#contact" data-nav="contact">Contact</a></nav>
+      <p class="footer-copy">© <span id="year"></span> Nexora AI. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal" tabindex="-1" id="modalBox">
+    <div class="modal-header"><h3 id="modalTitle">Sign-in is coming soon.</h3><button class="close-x" id="closeModal" type="button">×</button></div>
+    <p id="modalBody">Google sign-in, saved history, and real AI backend are coming next.</p>
+    <div class="modal-actions"><button class="btn btn-primary" id="modalOk" type="button">Got it</button><button class="btn btn-secondary" id="modalLater" type="button">Continue</button></div>
+  </div>
+</div>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import{getFirestore,collection,addDoc,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import{getAnalytics,logEvent}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-analytics.js";
+const FC={apiKey:"AIzaSyChobDDE9r_fUtu4Hp4bh9kJ2dzoaMR8MY",authDomain:"nexora-ai-6404a.firebaseapp.com",projectId:"nexora-ai-6404a",storageBucket:"nexora-ai-6404a.firebasestorage.app",messagingSenderId:"511349028510",appId:"1:511349028510:web:3a2c6e037907a7b4c86d8f",measurementId:"G-WZWXT3BW5R"};
+const app=initializeApp(FC);
+const db=getFirestore(app);
+const analytics=getAnalytics(app);
+function getVid(){let id=localStorage.getItem("nxvid");if(!id){id="v_"+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("nxvid",id);}return id;}
+async function logVisit(){try{await addDoc(collection(db,"visits"),{vid:getVid(),ua:navigator.userAgent,lang:navigator.language,ref:document.referrer||"direct",ts:serverTimestamp(),date:new Date().toLocaleDateString("en-CA")});logEvent(analytics,"page_view");}catch(e){}}
+async function logAction(mode,iLen,oLen,locale){try{await addDoc(collection(db,"actions"),{vid:getVid(),mode,iLen,oLen,locale,ts:serverTimestamp(),date:new Date().toLocaleDateString("en-CA")});logEvent(analytics,"generate",{mode,locale});}catch(e){}}
+async function logContact(name,email){try{await addDoc(collection(db,"contacts"),{name,email,vid:getVid(),ts:serverTimestamp()});}catch(e){}}
+logVisit();
+const T={
+  en:{nav:{home:"Home",about:"About",services:"Services",testimonials:"Testimonials",contact:"Contact"},ey:"MULTI-LANGUAGE AI UTILITY PLATFORM",h1:"Write, rewrite, and translate in seconds.",sub:"A premium AI text helper for students, creators, and everyday users.",pC:"Try free",sC:"Sign in",hint:"Login is optional in version 1.",lBtn:"Sign in",s1:"core modes",s2:"clean workflow",s3:"use cases",s4:"always available",tT:"AI Text Helper",tS:"Choose a mode, paste your text, get a result instantly.",badge:(u,l)=>"Free: "+u+"/"+l,rw:"Rewrite",rwH:"Improve clarity.",sm:"Summarize",smH:"Make it shorter.",tr:"Translate",trH:"Into English.",lbl:"Paste your text and choose a mode.",gen:"Generate",cp:"Copy",cpd:"Copied!",clr:"Clear",out:"Output",eR:"Your result will appear here.",hist:"History",hE:"No results yet.",eI:"Please paste some text first.",fOk:"Message sent! We will reply soon.",fErr:"Please fill in all fields correctly.",foot:"Premium AI utility platform for daily work.",mT:"Sign-in is coming soon.",mB:"Google sign-in and real AI backend are coming next.",mO:"Got it",mL:"Continue",iPH:"Paste a caption, essay, bio, email...",mPH:"Tell us what you want to add or improve...",tests:[{q:"The interface feels premium and the tool is fast enough for daily use.",n:"Amina",r:"Student"},{q:"Starts free and still feels serious. Does not look like a toy website.",n:"Bekzod",r:"Content creator"},{q:"Simple, clear, mobile-friendly. Exactly what a modern utility site should be.",n:"Mariam",r:"Freelancer"},{q:"Good structure, good flow, easy to understand. Ready for growth.",n:"Daniyar",r:"Developer"}],rwP:"Refined version:\n\n",rwS:"\n\nTip: make it clearer and shorter.",trP:"Translation preview:\n\n",trS:"\n\n\u26a0 Connect real AI backend for accurate translations."},
+  uz:{nav:{home:"Bosh sahifa",about:"Haqida",services:"Xizmatlar",testimonials:"Fikrlar",contact:"Aloqa"},ey:"KO'P TILLI AI UTILITY PLATFORMA",h1:"Matn yozing, qayta yozing va tarjima qiling.",sub:"Studentlar, creatorlar va oddiy foydalanuvchilar uchun premium AI text helper.",pC:"Bepul sinab ko'rish",sC:"Kirish",hint:"Birinchi versiyada login ixtiyoriy.",lBtn:"Kirish",s1:"asosiy rejim",s2:"sodda oqim",s3:"foydalanish holati",s4:"doim ishlaydi",tT:"AI Text Helper",tS:"Rejimni tanlang, matnni kiriting va darhol natija oling.",badge:(u,l)=>"Bepul: "+u+"/"+l,rw:"Qayta yozish",rwH:"Aniqroq qiling.",sm:"Qisqartirish",smH:"Qisqaroq qiling.",tr:"Tarjima",trH:"Ingliz tiliga.",lbl:"Matnni kiriting va rejim tanlang.",gen:"Yaratish",cp:"Ko'chirish",cpd:"Ko'chirildi!",clr:"Tozalash",out:"Natija",eR:"Natija shu yerda chiqadi.",hist:"Tarix",hE:"Hali natija yo'q.",eI:"Avval matn kiriting.",fOk:"Xabar yuborildi! Tez orada javob beramiz.",fErr:"Iltimos, barcha maydonlarni to'g'ri to'ldiring.",foot:"Kundalik ishlar uchun premium AI utility platforma.",mT:"Login tez orada qo'shiladi.",mB:"Google login va AI backend keyingi versiyada keladi.",mO:"Tushundim",mL:"Davom etish",iPH:"Sarlavha, esse, bio, email kiriting...",mPH:"Nimani qo'shmoqchi yoki yaxshilamoqchi ekaningizni yozing...",tests:[{q:"Interfeys premium ko'rinadi, tool esa har kuni ishlatishga yetarlicha tez.",n:"Amina",r:"Student"},{q:"Bepul start borligi yoqdi. Lekin baribir jiddiy mahsulotdek tuyuladi.",n:"Bekzod",r:"Kontent creator"},{q:"Sodda, tushunarli va telefonda juda qulay.",n:"Mariam",r:"Freelancer"},{q:"Struktura yaxshi, oqim yaxshi, kengayish uchun tayyor.",n:"Daniyar",r:"Dasturchi"}],rwP:"Yaxshilangan variant:\n\n",rwS:"\n\nMaslahat: qisqaroq va aniqroq qiling.",trP:"Tarjima namunasi:\n\n",trS:"\n\n\u26a0 Haqiqiy tarjima uchun backend AI ulang."},
+  ru:{nav:{home:"Главная",about:"О проекте",services:"Сервисы",testimonials:"Отзывы",contact:"Контакты"},ey:"МНОГОЯЗЫЧНАЯ AI UTILITY ПЛАТФОРМА",h1:"Пишите, переписывайте и переводите за секунды.",sub:"Премиальный AI text helper для студентов, создателей контента и обычных пользователей.",pC:"Попробовать бесплатно",sC:"Войти",hint:"В первой версии вход необязателен.",lBtn:"Войти",s1:"основных режима",s2:"чёткий поток",s3:"сценариев",s4:"всегда доступно",tT:"AI Text Helper",tS:"Выберите режим, вставьте текст и сразу получите результат.",badge:(u,l)=>"Бесплатно: "+u+"/"+l,rw:"Переписать",rwH:"Улучшить ясность.",sm:"Сжать",smH:"Сделать короче.",tr:"Перевести",trH:"На английский.",lbl:"Вставьте текст и выберите режим.",gen:"Создать",cp:"Копировать",cpd:"Скопировано!",clr:"Очистить",out:"Результат",eR:"Ваш результат появится здесь.",hist:"История",hE:"Результатов пока нет.",eI:"Сначала вставьте текст.",fOk:"Сообщение отправлено! Ответим скоро.",fErr:"Пожалуйста, заполните все поля корректно.",foot:"Премиальная AI utility платформа для повседневных задач.",mT:"Вход появится в следующей версии.",mB:"Google-вход и AI-бэкенд появятся в следующей версии.",mO:"Понятно",mL:"Продолжить",iPH:"Вставьте подпись, эссе, биографию, письмо...",mPH:"Расскажите, что вы хотите добавить или улучшить...",tests:[{q:"Интерфейс выглядит дорого, инструмент достаточно быстрый для ежедневной работы.",n:"Амина",r:"Студентка"},{q:"Понравился бесплатный старт, но продукт выглядит серьёзно.",n:"Бекзод",r:"Создатель контента"},{q:"Просто, понятно и удобно на телефоне.",n:"Мариам",r:"Фрилансер"},{q:"Хорошая структура, хороший flow, готово к расширению.",n:"Данияр",r:"Разработчик"}],rwP:"Улучшенный вариант:\n\n",rwS:"\n\nСовет: сделайте короче и яснее.",trP:"Пример перевода:\n\n",trS:"\n\n\u26a0 Подключите backend AI для точного перевода."}
+};
+const S={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch{return d}},set(k,v){try{localStorage.setItem(k,String(v))}catch{}},getJ(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},setJ(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const TODAY=new Date().toLocaleDateString("en-CA");
+const LIMIT=5;
+const raw=S.get("nxloc","en");
+const st={locale:["en","uz","ru"].includes(raw)?raw:"en",mode:"rewrite",used:Math.max(0,parseInt(S.get("nxq_"+TODAY,"0"))||0),history:S.getJ("nxh_"+TODAY,[]),tIdx:0,tTimer:null};
+const $=id=>document.getElementById(id);
+const el={lS:$("langSelect"),lSM:$("langSelectMobile"),mBtn:$("menuBtn"),mNav:$("mobileNav"),lBtn:$("loginBtn"),lBtnT:$("loginBtnTxt"),lBtnM:$("loginBtnMob"),lBtnMT:$("loginBtnMobTxt"),hLogin:$("heroLoginBtn"),ey:$("heroEyebrow"),h1:$("heroTitle"),sub:$("heroSubtitle"),pC:$("heroPCta"),sC:$("heroSCta"),hint:$("loginHint"),s1:$("stat1"),s2:$("stat2"),s3:$("stat3"),s4:$("stat4"),tT:$("toolTitle"),tS:$("toolSubtitle"),badge:$("freeBadge"),mBtns:[...$("tool").querySelectorAll(".mode-btn")],rw:$("modeRW"),rwH:$("modeRWHint"),sm:$("modeSM"),smH:$("modeSMHint"),tr:$("modeTR"),trH:$("modeTRHint"),lbl:$("toolLbl"),inp:$("toolInput"),char:$("charCnt"),gBtn:$("genBtn"),gTxt:$("genTxt"),clr:$("clrBtn"),oT:$("resTitleTxt"),cBtn:$("copyBtn"),cTxt:$("copyTxt"),rBox:$("resultBox"),hT:$("histTitleTxt"),hList:$("histList"),hCnt:$("histCount"),fN:$("footerNote"),form:$("contactForm"),fSt:$("fStatus"),cN:$("cName"),cE:$("cEmail"),cM:$("cMsg"),yr:$("year"),tQ:$("testQuote"),tN:$("testName"),tR:$("testRole"),tAv:$("testAvatar"),dots:$("dots"),bd:$("modalBackdrop"),mBox:$("modalBox"),cX:$("closeModal"),mO:$("modalOk"),mL:$("modalLater"),mT:$("modalTitle"),mB:$("modalBody")};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function set(n,v){if(n)n.textContent=v}
+function ago(iso){const m=Math.floor((Date.now()-new Date(iso))/60000);if(m<1)return"just now";if(m<60)return m+"m ago";const h=Math.floor(m/60);if(h<24)return h+"h ago";return Math.floor(h/24)+"d ago";}
+function openModal(){el.bd.classList.add("open");el.bd.removeAttribute("aria-hidden");document.body.style.overflow="hidden";setTimeout(()=>el.mBox&&el.mBox.focus(),60);}
+function closeModal(){el.bd.classList.remove("open");el.bd.setAttribute("aria-hidden","true");document.body.style.overflow="";}
+function setMode(m){st.mode=m;el.mBtns.forEach(b=>{const on=b.dataset.mode===m;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));});}
+function updBadge(){const t=T[st.locale];el.badge.textContent=t.badge(st.used,LIMIT);el.badge.className="badge";if(st.used>=LIMIT)el.badge.classList.add("full");else if(st.used>=LIMIT-1)el.badge.classList.add("warn");}
+function setLang(loc){
+  st.locale=loc;S.set("nxloc",loc);document.documentElement.lang=loc;el.lS.value=loc;el.lSM.value=loc;
+  const t=T[loc];
+  document.querySelectorAll("[data-nav]").forEach(n=>{const k=n.dataset.nav;if(t.nav[k])n.textContent=t.nav[k];});
+  set(el.ey,t.ey);set(el.h1,t.h1);set(el.sub,t.sub);set(el.pC,t.pC);set(el.sC,t.sC);set(el.hint,t.hint);set(el.lBtnT,t.lBtn);set(el.lBtnMT,t.lBtn);
+  set(el.s1,t.s1);set(el.s2,t.s2);set(el.s3,t.s3);set(el.s4,t.s4);
+  set(el.tT,t.tT);set(el.tS,t.tS);set(el.rw,t.rw);set(el.rwH,t.rwH);set(el.sm,t.sm);set(el.smH,t.smH);set(el.tr,t.tr);set(el.trH,t.trH);
+  set(el.lbl,t.lbl);set(el.gTxt,t.gen);set(el.oT,t.out);set(el.cTxt,t.cp);set(el.clr,t.clr);set(el.hT,t.hist);set(el.fN,t.foot);set(el.mT,t.mT);set(el.mB,t.mB);set(el.mO,t.mO);set(el.mL,t.mL);
+  el.inp.placeholder=t.iPH;el.cM.placeholder=t.mPH;
+  if(el.rBox.dataset.empty!=="false")set(el.rBox,t.eR);
+  updBadge();renderHist();renderTest();renderDots();
+}
+function mockGen(text,mode,loc){
+  const t=T[loc];const c=text.trim().replace(/\s+/g," ");
+  if(mode==="summarize"){const s=c.split(/(?<=[.!?])\s+/).slice(0,2).join(" ");return s||c.slice(0,200);}
+  if(mode==="rewrite")return t.rwP+c+t.rwS;
+  if(mode==="translate")return t.trP+c+t.trS;
+  return c;
+}
+function generate(){
+  const text=el.inp.value.trim();const t=T[st.locale];
+  if(!text){el.rBox.textContent=t.eI;el.rBox.dataset.empty="false";return;}
+  if(st.used>=LIMIT){openModal();return;}
+  el.rBox.className="result-box loading";el.rBox.innerHTML='<span class="spinner"></span><span>Generating…</span>';el.gBtn.disabled=true;
+  setTimeout(async()=>{
+    const out=mockGen(text,st.mode,st.locale);
+    el.rBox.className="result-box";el.rBox.textContent=out;el.rBox.dataset.empty="false";
+    st.used++;S.set("nxq_"+TODAY,String(st.used));updBadge();addHist(st.mode,text,out);
+    await logAction(st.mode,text.length,out.length,st.locale);
+    el.gBtn.disabled=false;
+  },780);
+}
+function addHist(mode,input,output){
+  st.history=[{mode,input:input.slice(0,140),output:output.slice(0,200),locale:st.locale,time:new Date().toISOString()},...st.history].slice(0,6);
+  S.setJ("nxh_"+TODAY,st.history);renderHist();
+}
+function renderHist(){
+  const t=T[st.locale];el.hCnt.textContent=String(st.history.length);
+  if(!st.history.length){el.hList.innerHTML='<div class="history-empty">'+esc(t.hE)+'</div>';return;}
+  const lbl=m=>m==="rewrite"?t.rw:m==="summarize"?t.sm:t.tr;
+  el.hList.innerHTML=st.history.map(i=>'<div class="history-item"><div class="history-item-top"><span class="h-mode">'+esc(lbl(i.mode))+'</span><span class="h-time">'+esc(ago(i.time))+'</span></div><p>'+esc(i.output)+'</p></div>').join("");
+}
+function doCopy(){
+  const text=el.rBox.textContent;const t=T[st.locale];
+  if(!text||el.rBox.dataset.empty!=="false")return;
+  const done=()=>{set(el.cTxt,t.cpd);setTimeout(()=>set(el.cTxt,t.cp),1200);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(done);}
+  else{const ta=document.createElement("textarea");ta.value=text;ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch{}document.body.removeChild(ta);done();}
+}
+function doClear(){el.inp.value="";el.rBox.textContent=T[st.locale].eR;el.rBox.dataset.empty="true";el.char.textContent="0 / 3000";el.char.className="char-info";}
+el.inp.addEventListener("input",()=>{const n=el.inp.value.length;el.char.textContent=n+" / 3000";el.char.className="char-info"+(n>=2800?" over":n>=2400?" near":"");});
+function renderTest(){const arr=T[st.locale].tests;const c=arr[st.tIdx%arr.length];el.tQ.textContent='"'+c.q+'"';el.tN.textContent=c.n;el.tR.textContent=c.r;el.tAv.textContent=c.n.charAt(0);}
+function renderDots(){const arr=T[st.locale].tests;el.dots.innerHTML=arr.map((_,i)=>'<button class="dot'+(i===st.tIdx%arr.length?" active":"")+'" data-dot="'+i+'" type="button"></button>').join("");}
+function startTimer(){clearInterval(st.tTimer);st.tTimer=setInterval(()=>{st.tIdx=(st.tIdx+1)%T[st.locale].tests.length;renderTest();renderDots();},6500);}
+function showSt(msg,type){el.fSt.textContent=msg;el.fSt.className="f-status "+type;}
+function isEmail(v){return/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}
+el.form.addEventListener("submit",async e=>{
+  e.preventDefault();const t=T[st.locale];
+  const name=el.cN.value.trim(),email=el.cE.value.trim(),msg=el.cM.value.trim();
+  [el.cN,el.cE,el.cM].forEach(f=>f.classList.remove("err"));
+  let ok=true;
+  if(!name){el.cN.classList.add("err");ok=false;}
+  if(!isEmail(email)){el.cE.classList.add("err");ok=false;}
+  if(!msg){el.cM.classList.add("err");ok=false;}
+  if(!ok){showSt(t.fErr,"err");return;}
+  await logContact(name,email);
+  showSt(t.fOk,"ok");el.form.reset();[el.cN,el.cE,el.cM].forEach(f=>f.classList.remove("err"));
+  setTimeout(()=>{el.fSt.className="f-status";},5000);
+});
+el.mBtn.addEventListener("click",()=>{const o=el.mNav.classList.toggle("open");el.mBtn.textContent=o?"×":"☰";el.mBtn.setAttribute("aria-expanded",String(o));});
+[...el.mNav.querySelectorAll("a")].forEach(a=>a.addEventListener("click",()=>{el.mNav.classList.remove("open");el.mBtn.textContent="☰";el.mBtn.setAttribute("aria-expanded","false");}));
+document.addEventListener("click",e=>{if(!e.target.closest("#mobileNav")&&!e.target.closest("#menuBtn")&&el.mNav.classList.contains("open")){el.mNav.classList.remove("open");el.mBtn.textContent="☰";el.mBtn.setAttribute("aria-expanded","false");}});
+el.lS.addEventListener("change",e=>setLang(e.target.value));
+el.lSM.addEventListener("change",e=>setLang(e.target.value));
+el.mBtns.forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
+el.gBtn.addEventListener("click",generate);
+el.clr.addEventListener("click",doClear);
+el.cBtn.addEventListener("click",doCopy);
+[el.lBtn,el.lBtnM,el.hLogin].forEach(b=>b&&b.addEventListener("click",openModal));
+[el.cX,el.mO,el.mL].forEach(b=>b&&b.addEventListener("click",closeModal));
+el.bd.addEventListener("click",e=>{if(e.target===el.bd)closeModal();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
+el.dots.addEventListener("click",e=>{const btn=e.target.closest("[data-dot]");if(!btn)return;st.tIdx=Number(btn.dataset.dot);renderTest();renderDots();startTimer();});
+el.yr.textContent=new Date().getFullYear();
+el.rBox.dataset.empty="true";
+setLang(st.locale);
+startTimer();
+</script>
+</body>
+</html>

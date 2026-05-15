@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Nexora AI — Admin Panel</title>
+<meta name="robots" content="noindex,nofollow"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#050816;--text:#f1f5f9;--muted:#7e93b0;--line:rgba(255,255,255,.08);--accent:#7c3aed;--accent2:#06b6d4;--success:#10b981;--danger:#f43f5e;--warning:#f59e0b;--shadow:0 20px 60px rgba(0,0,0,.5);--speed:180ms;--fd:"Syne",sans-serif;--fb:"DM Sans",sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse 70% 50% at 10% -5%,rgba(124,58,237,.20),transparent 55%),linear-gradient(180deg,#050816,#070b1a 60%,#050816);color:var(--text);font-family:var(--fb);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+:focus-visible{outline:2px solid rgba(124,58,237,.8);outline-offset:3px;border-radius:5px}
+
+/* LOGIN SCREEN */
+.login-screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse 70% 50% at 10% -5%,rgba(124,58,237,.20),transparent 55%),linear-gradient(180deg,#050816,#07091a);z-index:999}
+.login-box{width:min(420px,calc(100% - 32px));border-radius:28px;border:1px solid rgba(124,58,237,.22);background:rgba(7,11,28,.98);box-shadow:var(--shadow);padding:36px;animation:popIn .25s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes popIn{from{opacity:0;transform:scale(.93) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.login-logo{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.login-badge{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#7c3aed,#06b6d4);box-shadow:0 6px 24px rgba(124,58,237,.38);color:#fff;font-family:var(--fd);font-weight:900;font-size:18px}
+.login-logo strong{font-family:var(--fd);font-size:20px;font-weight:800;letter-spacing:-.03em}
+.login-logo span{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+.login-box h2{font-family:var(--fd);font-size:22px;font-weight:700;letter-spacing:-.03em;margin-bottom:6px}
+.login-box p{color:var(--muted);font-size:13px;margin-bottom:24px}
+.login-field{margin-bottom:14px}
+.login-field label{display:block;font-size:12px;font-weight:600;color:#94a3b8;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px}
+.login-input{width:100%;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);padding:13px 16px;color:#e2e8f0;outline:none;font-size:14px;transition:border-color var(--speed),box-shadow var(--speed)}
+.login-input:focus{border-color:rgba(124,58,237,.6);box-shadow:0 0 0 4px rgba(124,58,237,.10)}
+.login-btn{width:100%;border-radius:14px;border:0;padding:14px;background:linear-gradient(135deg,#7c3aed,#0ea5e9);color:#fff;font-weight:600;font-size:15px;cursor:pointer;box-shadow:0 10px 32px rgba(124,58,237,.30);transition:transform var(--speed),box-shadow var(--speed);margin-top:6px}
+.login-btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(124,58,237,.42)}
+.login-btn:active{transform:translateY(0)}
+.login-err{display:none;margin-top:12px;padding:10px 14px;border-radius:11px;background:rgba(244,63,94,.09);border:1px solid rgba(244,63,94,.22);color:var(--danger);font-size:13px;font-weight:500}
+.login-err.show{display:block}
+
+/* LAYOUT */
+.admin-wrap{display:none;min-height:100vh}
+.admin-wrap.show{display:flex}
+.sidebar{width:240px;flex-shrink:0;border-right:1px solid var(--line);background:rgba(5,8,22,.90);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:22px 20px 18px;border-bottom:1px solid var(--line)}
+.s-badge{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;font-family:var(--fd);font-weight:900;font-size:14px;flex-shrink:0}
+.sidebar-logo strong{font-family:var(--fd);font-size:15px;font-weight:800;letter-spacing:-.02em}
+.sidebar-logo span{font-size:10px;color:var(--muted);display:block}
+.sidebar-nav{padding:16px 12px;flex:1}
+.nav-section{margin-bottom:24px}
+.nav-section-title{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:0 8px;margin-bottom:8px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;color:#8899b4;font-size:13px;font-weight:500;cursor:pointer;transition:color var(--speed),background var(--speed);border:0;background:transparent;width:100%;text-align:left}
+.nav-item:hover{color:#fff;background:rgba(255,255,255,.06)}
+.nav-item.active{color:#fff;background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.22)}
+.nav-item-icon{font-size:16px;flex-shrink:0;width:20px;text-align:center}
+.sidebar-footer{padding:16px 12px;border-top:1px solid var(--line)}
+.logout-btn{display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:12px;color:var(--danger);font-size:13px;font-weight:500;cursor:pointer;border:0;background:transparent;width:100%;transition:background var(--speed)}
+.logout-btn:hover{background:rgba(244,63,94,.08)}
+
+/* MAIN */
+.main{flex:1;overflow-y:auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;border-bottom:1px solid var(--line);background:rgba(5,8,22,.80);backdrop-filter:blur(16px);position:sticky;top:0;z-index:10}
+.topbar h1{font-family:var(--fd);font-size:18px;font-weight:700;letter-spacing:-.03em}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.admin-badge{font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.25);color:var(--success)}
+.refresh-btn{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#cbd5e1;cursor:pointer;font-size:13px;transition:background var(--speed)}
+.refresh-btn:hover{background:rgba(255,255,255,.09)}
+.content{padding:24px 28px}
+
+/* PAGES */
+.page{display:none}
+.page.active{display:block}
+
+/* STAT CARDS */
+.stat-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.stat-card{border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.04);padding:22px 20px;transition:border-color var(--speed),transform var(--speed)}
+.stat-card:hover{border-color:rgba(124,58,237,.25);transform:translateY(-2px)}
+.stat-card-icon{font-size:22px;margin-bottom:12px}
+.stat-card-val{font-family:var(--fd);font-size:32px;font-weight:800;letter-spacing:-.04em;background:linear-gradient(135deg,#f1f5f9,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-card-label{font-size:12px;color:var(--muted);margin-top:4px;font-weight:500}
+.stat-card-change{font-size:11px;margin-top:8px;display:flex;align-items:center;gap:4px;font-weight:600}
+.stat-card-change.up{color:var(--success)}
+.stat-card-change.down{color:var(--danger)}
+
+/* CHARTS */
+.charts-row{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:24px}
+.chart-card{border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.04);padding:22px}
+.chart-title{font-family:var(--fd);font-size:14px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px}
+.chart-sub{font-size:12px;color:var(--muted);margin-bottom:20px}
+.bar-chart{display:flex;align-items:flex-end;gap:8px;height:140px}
+.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%}
+.bar{width:100%;border-radius:8px 8px 0 0;background:linear-gradient(180deg,rgba(124,58,237,.9),rgba(6,182,212,.6));transition:height .5s cubic-bezier(.22,1,.36,1);min-height:4px;position:relative}
+.bar:hover{filter:brightness(1.2)}
+.bar-tooltip{position:absolute;top:-28px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.95);border:1px solid var(--line);padding:3px 8px;border-radius:6px;font-size:11px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity var(--speed)}
+.bar:hover .bar-tooltip{opacity:1}
+.bar-label{font-size:10px;color:var(--muted);text-align:center}
+.donut-wrap{display:flex;align-items:center;justify-content:center;gap:24px}
+.donut-svg{flex-shrink:0}
+.donut-legend{display:grid;gap:10px}
+.legend-item{display:flex;align-items:center;gap:8px;font-size:12px;color:#94a3b8}
+.legend-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+
+/* TABLE */
+.table-card{border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.04);overflow:hidden;margin-bottom:24px}
+.table-header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}
+.table-header h3{font-family:var(--fd);font-size:14px;font-weight:700;letter-spacing:-.02em}
+.table-search{display:flex;align-items:center;gap:8px;padding:8px 13px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#cbd5e1;font-size:13px;width:200px}
+.table-search input{border:0;background:transparent;color:#cbd5e1;outline:none;width:100%;font-size:13px}
+.table-search input::placeholder{color:#4a5568}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;padding:11px 22px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+td{padding:13px 22px;font-size:13px;border-bottom:1px solid rgba(255,255,255,.04);color:#dbe4f0;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.025)}
+.mode-tag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-family:var(--fd)}
+.mode-tag.rewrite{background:rgba(124,58,237,.12);border:1px solid rgba(124,58,237,.22);color:#a78bfa}
+.mode-tag.summarize{background:rgba(6,182,212,.12);border:1px solid rgba(6,182,212,.22);color:#67e8f9}
+.mode-tag.translate{background:rgba(16,185,129,.10);border:1px solid rgba(16,185,129,.22);color:#6ee7b7}
+.vid-cell{font-family:monospace;font-size:11px;color:var(--muted);max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty-state{text-align:center;padding:44px 20px;color:var(--muted)}
+.empty-state .e-icon{font-size:36px;margin-bottom:12px}
+.empty-state p{font-size:14px}
+
+/* LOADING */
+.loading-row{text-align:center;padding:30px;color:var(--muted);font-size:13px}
+.spin{width:18px;height:18px;border:2px solid rgba(124,58,237,.22);border-top-color:#7c3aed;border-radius:50%;animation:spin .65s linear infinite;display:inline-block;margin-right:8px;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* CONTACTS PAGE */
+.contact-list{display:grid;gap:12px}
+.contact-item{padding:18px 22px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.04);display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.contact-name{font-weight:600;font-size:14px;margin-bottom:3px}
+.contact-email{font-size:13px;color:#a78bfa}
+.contact-time{font-size:11px;color:var(--muted);text-align:right}
+
+/* VISITORS PAGE */
+.visitor-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+.v-stat{border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.04);padding:18px;text-align:center}
+.v-stat strong{display:block;font-family:var(--fd);font-size:26px;font-weight:800;background:linear-gradient(135deg,#f1f5f9,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px}
+.v-stat span{font-size:12px;color:var(--muted)}
+
+/* REALTIME BADGE */
+.realtime-dot{width:8px;height:8px;border-radius:50%;background:var(--success);animation:pulse 2s infinite;display:inline-block;margin-right:6px}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* RESPONSIVE */
+@media(max-width:900px){.stat-cards{grid-template-columns:repeat(2,1fr)}.charts-row{grid-template-columns:1fr}.sidebar{width:200px}}
+@media(max-width:640px){.admin-wrap{flex-direction:column}.sidebar{width:100%;height:auto;position:relative;flex-direction:row;overflow-x:auto}.sidebar-nav{display:flex;padding:8px 12px;gap:4px;flex-direction:row}.nav-section{margin:0;display:flex;gap:4px}.nav-section-title{display:none}.sidebar-footer{padding:8px 12px;border-top:none;border-left:1px solid var(--line)}.stat-cards{grid-template-columns:1fr 1fr}.content{padding:16px}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="login-badge">N</div>
+      <div><strong>Nexora AI</strong><span>Admin Panel</span></div>
+    </div>
+    <h2>Welcome back</h2>
+    <p>Enter your admin credentials to access the dashboard.</p>
+    <div class="login-field">
+      <label>Username</label>
+      <input class="login-input" id="loginUser" type="text" placeholder="admin" autocomplete="username"/>
+    </div>
+    <div class="login-field">
+      <label>Password</label>
+      <input class="login-input" id="loginPass" type="password" placeholder="••••••••" autocomplete="current-password"/>
+    </div>
+    <button class="login-btn" id="loginSubmit" type="button">Sign in to Dashboard</button>
+    <div class="login-err" id="loginErr">Invalid username or password. Try again.</div>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div class="admin-wrap" id="adminWrap">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="s-badge">N</div>
+      <div><strong>Nexora AI</strong><span>Admin Panel</span></div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-section-title">Main</div>
+        <button class="nav-item active" data-page="overview" type="button"><span class="nav-item-icon">📊</span>Overview</button>
+        <button class="nav-item" data-page="actions" type="button"><span class="nav-item-icon">⚡</span>Actions</button>
+        <button class="nav-item" data-page="visitors" type="button"><span class="nav-item-icon">👥</span>Visitors</button>
+        <button class="nav-item" data-page="contacts" type="button"><span class="nav-item-icon">✉️</span>Contacts</button>
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      <button class="logout-btn" id="logoutBtn" type="button"><span>🚪</span>Sign out</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+    <div class="topbar">
+      <h1 id="pageTitle">Overview</h1>
+      <div class="topbar-right">
+        <span class="realtime-dot"></span>
+        <span style="font-size:12px;color:var(--muted)" id="lastUpdated">Loading...</span>
+        <button class="refresh-btn" id="refreshBtn" type="button">🔄 Refresh</button>
+        <span class="admin-badge">Admin</span>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- OVERVIEW PAGE -->
+      <div class="page active" id="page-overview">
+        <div class="stat-cards" id="statCards">
+          <div class="stat-card"><div class="stat-card-icon">👁️</div><div class="stat-card-val" id="sc-visits">—</div><div class="stat-card-label">Total Visits</div><div class="stat-card-change up" id="sc-visits-ch"></div></div>
+          <div class="stat-card"><div class="stat-card-icon">⚡</div><div class="stat-card-val" id="sc-actions">—</div><div class="stat-card-label">Total Actions</div><div class="stat-card-change up" id="sc-actions-ch"></div></div>
+          <div class="stat-card"><div class="stat-card-icon">👤</div><div class="stat-card-val" id="sc-visitors">—</div><div class="stat-card-label">Unique Visitors</div><div class="stat-card-change up" id="sc-visitors-ch"></div></div>
+          <div class="stat-card"><div class="stat-card-icon">✉️</div><div class="stat-card-val" id="sc-contacts">—</div><div class="stat-card-label">Contact Forms</div><div class="stat-card-change up" id="sc-contacts-ch"></div></div>
+        </div>
+        <div class="charts-row">
+          <div class="chart-card">
+            <div class="chart-title">Daily Visits — Last 7 Days</div>
+            <div class="chart-sub">Total page visits per day</div>
+            <div class="bar-chart" id="barChart"></div>
+            <div style="display:flex;justify-content:space-between;margin-top:10px" id="barLabels"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">Mode Usage</div>
+            <div class="chart-sub">Distribution of AI modes used</div>
+            <div class="donut-wrap">
+              <svg class="donut-svg" width="120" height="120" viewBox="0 0 120 120" id="donutSvg"><circle cx="60" cy="60" r="45" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="20"/></svg>
+              <div class="donut-legend" id="donutLegend"></div>
+            </div>
+          </div>
+        </div>
+        <div class="table-card">
+          <div class="table-header"><h3>Recent Activity</h3></div>
+          <table>
+            <thead><tr><th>Time</th><th>Visitor</th><th>Mode</th><th>Language</th><th>Input size</th></tr></thead>
+            <tbody id="recentTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ACTIONS PAGE -->
+      <div class="page" id="page-actions">
+        <div class="table-card">
+          <div class="table-header">
+            <h3>All Actions</h3>
+            <div class="table-search"><span>🔍</span><input id="actionSearch" type="text" placeholder="Search by mode, language..."/></div>
+          </div>
+          <table>
+            <thead><tr><th>Time</th><th>Visitor ID</th><th>Mode</th><th>Language</th><th>Input</th><th>Output</th></tr></thead>
+            <tbody id="actionsTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- VISITORS PAGE -->
+      <div class="page" id="page-visitors">
+        <div class="visitor-stats">
+          <div class="v-stat"><strong id="vToday">—</strong><span>Visits Today</span></div>
+          <div class="v-stat"><strong id="vWeek">—</strong><span>Visits This Week</span></div>
+          <div class="v-stat"><strong id="vUnique">—</strong><span>Unique Visitors</span></div>
+        </div>
+        <div class="table-card">
+          <div class="table-header"><h3>All Visits</h3></div>
+          <table>
+            <thead><tr><th>Time</th><th>Visitor ID</th><th>Language</th><th>Referrer</th><th>Browser</th></tr></thead>
+            <tbody id="visitsTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- CONTACTS PAGE -->
+      <div class="page" id="page-contacts">
+        <div class="table-card">
+          <div class="table-header"><h3>Contact Form Submissions</h3></div>
+          <div style="padding:16px 22px" id="contactsList"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import{getFirestore,collection,getDocs,query,orderBy,limit,where,Timestamp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const FC={apiKey:"AIzaSyChobDDE9r_fUtu4Hp4bh9kJ2dzoaMR8MY",authDomain:"nexora-ai-6404a.firebaseapp.com",projectId:"nexora-ai-6404a",storageBucket:"nexora-ai-6404a.firebasestorage.app",messagingSenderId:"511349028510",appId:"1:511349028510:web:3a2c6e037907a7b4c86d8f",measurementId:"G-WZWXT3BW5R"};
+const app=initializeApp(FC);
+const db=getFirestore(app);
+
+// ── CREDENTIALS (production da environment variable ishlatiladi) ──
+const ADMIN_USER="ahadjon";
+const ADMIN_PASS="972072786a";
+
+// ── LOGIN ──
+const $=id=>document.getElementById(id);
+function checkLogin(){return sessionStorage.getItem("nxa")==="1";}
+function doLogin(){
+  const u=$("loginUser").value.trim();
+  const p=$("loginPass").value.trim();
+  if(u===ADMIN_USER&&p===ADMIN_PASS){
+    sessionStorage.setItem("nxa","1");
+    $("loginScreen").style.display="none";
+    $("adminWrap").classList.add("show");
+    loadAll();
+  } else {
+    $("loginErr").classList.add("show");
+    setTimeout(()=>$("loginErr").classList.remove("show"),3000);
+  }
+}
+$("loginSubmit").addEventListener("click",doLogin);
+$("loginUser").addEventListener("keydown",e=>{if(e.key==="Enter")$("loginPass").focus();});
+$("loginPass").addEventListener("keydown",e=>{if(e.key==="Enter")doLogin();});
+if(checkLogin()){$("loginScreen").style.display="none";$("adminWrap").classList.add("show");loadAll();}
+
+// ── LOGOUT ──
+$("logoutBtn").addEventListener("click",()=>{sessionStorage.removeItem("nxa");location.reload();});
+
+// ── NAVIGATION ──
+let currentPage="overview";
+document.querySelectorAll(".nav-item").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".nav-item").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    currentPage=btn.dataset.page;
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+    $("page-"+currentPage).classList.add("active");
+    const titles={overview:"Overview",actions:"All Actions",visitors:"Visitors",contacts:"Contacts"};
+    $("pageTitle").textContent=titles[currentPage]||"Dashboard";
+  });
+});
+
+$("refreshBtn").addEventListener("click",loadAll);
+
+// ── UTILS ──
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function fmtTime(ts){
+  if(!ts)return"—";
+  const d=ts.toDate?ts.toDate():new Date(ts);
+  return d.toLocaleDateString("en-CA")+" "+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+}
+function fmtAgo(ts){
+  if(!ts)return"—";
+  const d=ts.toDate?ts.toDate():new Date(ts);
+  const m=Math.floor((Date.now()-d.getTime())/60000);
+  if(m<1)return"just now";if(m<60)return m+"m ago";
+  const h=Math.floor(m/60);if(h<24)return h+"h ago";return Math.floor(h/24)+"d ago";
+}
+function shortVid(v){return v?v.slice(0,12)+"…":"unknown"}
+function getBrowser(ua){
+  if(!ua)return"—";
+  if(/Chrome/.test(ua)&&!/Edg/.test(ua))return"Chrome";
+  if(/Firefox/.test(ua))return"Firefox";
+  if(/Safari/.test(ua)&&!/Chrome/.test(ua))return"Safari";
+  if(/Edg/.test(ua))return"Edge";
+  return"Other";
+}
+function setLastUpdated(){$("lastUpdated").textContent="Updated: "+new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});}
+
+// ── LOAD ALL ──
+let allVisits=[],allActions=[],allContacts=[];
+async function loadAll(){
+  $("refreshBtn").textContent="⌛ Loading...";
+  $("refreshBtn").disabled=true;
+  try{
+    const [v,a,c]=await Promise.all([
+      getDocs(query(collection(db,"visits"),orderBy("ts","desc"),limit(500))),
+      getDocs(query(collection(db,"actions"),orderBy("ts","desc"),limit(500))),
+      getDocs(query(collection(db,"contacts"),orderBy("ts","desc"),limit(100)))
+    ]);
+    allVisits=v.docs.map(d=>({id:d.id,...d.data()}));
+    allActions=a.docs.map(d=>({id:d.id,...d.data()}));
+    allContacts=c.docs.map(d=>({id:d.id,...d.data()}));
+    renderOverview();
+    renderActions();
+    renderVisitors();
+    renderContacts();
+    setLastUpdated();
+  } catch(e){
+    console.error("Load error:",e);
+  }
+  $("refreshBtn").textContent="🔄 Refresh";
+  $("refreshBtn").disabled=false;
+}
+
+// ── OVERVIEW ──
+function renderOverview(){
+  const today=new Date().toLocaleDateString("en-CA");
+  const todayVisits=allVisits.filter(v=>v.date===today).length;
+  const todayActions=allActions.filter(a=>a.date===today).length;
+  const uniqueVids=new Set(allVisits.map(v=>v.vid)).size;
+
+  $("sc-visits").textContent=allVisits.length;
+  $("sc-actions").textContent=allActions.length;
+  $("sc-visitors").textContent=uniqueVids;
+  $("sc-contacts").textContent=allContacts.length;
+  $("sc-visits-ch").textContent="↑ "+todayVisits+" today";
+  $("sc-actions-ch").textContent="↑ "+todayActions+" today";
+  $("sc-visitors-ch").textContent="Unique IDs";
+  $("sc-contacts-ch").textContent="Form submissions";
+
+  renderBarChart();
+  renderDonut();
+  renderRecentTable();
+}
+
+function renderBarChart(){
+  const days=[];
+  for(let i=6;i>=0;i--){
+    const d=new Date();d.setDate(d.getDate()-i);
+    days.push(d.toLocaleDateString("en-CA"));
+  }
+  const counts=days.map(d=>allVisits.filter(v=>v.date===d).length);
+  const max=Math.max(...counts,1);
+  const labels=days.map(d=>new Date(d+"T12:00:00").toLocaleDateString("en-US",{weekday:"short"}));
+
+  $("barChart").innerHTML=counts.map((c,i)=>`
+    <div class="bar-wrap">
+      <div class="bar" style="height:${Math.max(4,(c/max)*130)}px">
+        <div class="bar-tooltip">${c} visit${c!==1?"s":""}</div>
+      </div>
+    </div>`).join("");
+  $("barLabels").innerHTML=labels.map(l=>`<span style="font-size:10px;color:var(--muted);flex:1;text-align:center">${l}</span>`).join("");
+}
+
+function renderDonut(){
+  const modes={rewrite:0,summarize:0,translate:0};
+  allActions.forEach(a=>{if(modes[a.mode]!==undefined)modes[a.mode]++;});
+  const total=Object.values(modes).reduce((a,b)=>a+b,0)||1;
+  const colors={"rewrite":"#7c3aed","summarize":"#06b6d4","translate":"#10b981"};
+  const r=45,cx=60,cy=60,circ=2*Math.PI*r;
+  let offset=0;
+  let circles="";
+  Object.entries(modes).forEach(([mode,count])=>{
+    const pct=count/total;
+    const dash=pct*circ;
+    circles+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${colors[mode]}" stroke-width="20" stroke-dasharray="${dash} ${circ-dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})" opacity="0.85"/>`;
+    offset+=dash;
+  });
+  $("donutSvg").innerHTML=`<circle cx="60" cy="60" r="45" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="20"/>${circles}`;
+  $("donutLegend").innerHTML=Object.entries(modes).map(([mode,count])=>`
+    <div class="legend-item">
+      <div class="legend-dot" style="background:${colors[mode]}"></div>
+      <span>${mode.charAt(0).toUpperCase()+mode.slice(1)}: <strong>${count}</strong></span>
+    </div>`).join("");
+}
+
+function renderRecentTable(){
+  const recent=allActions.slice(0,10);
+  if(!recent.length){$("recentTable").innerHTML=`<tr><td colspan="5"><div class="empty-state"><div class="e-icon">📭</div><p>No actions yet.</p></div></td></tr>`;return;}
+  $("recentTable").innerHTML=recent.map(a=>`
+    <tr>
+      <td>${esc(fmtAgo(a.ts))}</td>
+      <td class="vid-cell">${esc(shortVid(a.vid))}</td>
+      <td><span class="mode-tag ${esc(a.mode)}">${esc(a.mode)}</span></td>
+      <td>${esc((a.locale||"en").toUpperCase())}</td>
+      <td>${esc(a.iLen||0)} chars</td>
+    </tr>`).join("");
+}
+
+// ── ACTIONS ──
+function renderActions(filter=""){
+  const data=filter?allActions.filter(a=>(a.mode||"").includes(filter)||(a.locale||"").includes(filter)):allActions;
+  if(!data.length){$("actionsTable").innerHTML=`<tr><td colspan="6"><div class="empty-state"><div class="e-icon">⚡</div><p>No actions found.</p></div></td></tr>`;return;}
+  $("actionsTable").innerHTML=data.map(a=>`
+    <tr>
+      <td>${esc(fmtTime(a.ts))}</td>
+      <td class="vid-cell">${esc(shortVid(a.vid))}</td>
+      <td><span class="mode-tag ${esc(a.mode)}">${esc(a.mode)}</span></td>
+      <td>${esc((a.locale||"en").toUpperCase())}</td>
+      <td>${esc(a.iLen||0)} chars</td>
+      <td>${esc(a.oLen||0)} chars</td>
+    </tr>`).join("");
+}
+
+$("actionSearch").addEventListener("input",e=>renderActions(e.target.value.toLowerCase().trim()));
+
+// ── VISITORS ──
+function renderVisitors(){
+  const today=new Date().toLocaleDateString("en-CA");
+  const weekAgo=new Date();weekAgo.setDate(weekAgo.getDate()-7);
+  const todayV=allVisits.filter(v=>v.date===today).length;
+  const weekV=allVisits.filter(v=>{const d=v.ts?v.ts.toDate?v.ts.toDate():new Date(v.ts):null;return d&&d>=weekAgo;}).length;
+  const unique=new Set(allVisits.map(v=>v.vid)).size;
+
+  $("vToday").textContent=todayV;
+  $("vWeek").textContent=weekV;
+  $("vUnique").textContent=unique;
+
+  if(!allVisits.length){$("visitsTable").innerHTML=`<tr><td colspan="5"><div class="empty-state"><div class="e-icon">👥</div><p>No visits yet.</p></div></td></tr>`;return;}
+  $("visitsTable").innerHTML=allVisits.map(v=>`
+    <tr>
+      <td>${esc(fmtTime(v.ts))}</td>
+      <td class="vid-cell">${esc(shortVid(v.vid))}</td>
+      <td>${esc(v.lang||"—")}</td>
+      <td>${esc(v.ref||"direct")}</td>
+      <td>${esc(getBrowser(v.ua))}</td>
+    </tr>`).join("");
+}
+
+// ── CONTACTS ──
+function renderContacts(){
+  if(!allContacts.length){$("contactsList").innerHTML=`<div class="empty-state"><div class="e-icon">✉️</div><p>No contact submissions yet.</p></div>`;return;}
+  $("contactsList").innerHTML=`<div class="contact-list">`+allContacts.map(c=>`
+    <div class="contact-item">
+      <div>
+        <div class="contact-name">${esc(c.name||"Unknown")}</div>
+        <div class="contact-email">${esc(c.email||"—")}</div>
+      </div>
+      <div class="contact-time">${esc(fmtAgo(c.ts))}</div>
+    </div>`).join("")+`</div>`;
+}
+
+// Auto-refresh every 60 seconds
+setInterval(()=>{if(checkLogin())loadAll();},60000);
+</script>
+</body>
+</html>
